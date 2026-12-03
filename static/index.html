@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помічник для навчальних конспектів</title>
+  <meta name="theme-color" content="#f7f8fc">
+  <link rel="stylesheet" href="/static/styles.css?v=6">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Основна навігація">
+      <a class="brand" href="/" aria-label="На головну">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H7a3 3 0 0 0-3 3V5.5Z"/><path d="M4 18a3 3 0 0 1 3-3h13M8 7h8M8 11h6"/></svg>
+        </span>
+        <span>Навчалка<span class="brand-dot">AI</span></span>
+      </a>
+
+      <nav class="nav-list">
+        <a class="nav-item active" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+          Нове запитання
+        </a>
+        <a class="nav-item" href="#sources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4"/></svg>
+          Джерела
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><strong>Локальний режим</strong><small>Дані не надсилаються в мережу</small></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div><p class="eyebrow">Навчальний асистент</p><h1>Новий запит</h1></div>
+        <div class="provider-badge" title="Поточний провайдер"><span class="status-dot"></span>Мок-провайдер</div>
+      </header>
+
+      <main class="content">
+        <section class="workspace-grid" aria-label="Форма запитання та відповідь">
+          <div class="panel editor-panel">
+            <form id="ask-form" novalidate>
+              <div class="field-group">
+                <div class="field-heading">
+                  <label for="question">Ваше запитання</label>
+                  <span id="question-count">0 / 1000</span>
+                </div>
+                <textarea id="question" class="question-input" name="question" minlength="3" maxlength="1000"
+                  required aria-describedby="question-help"
+                  placeholder="Наприклад: поясни, чим мітоз відрізняється від мейозу"></textarea>
+                <small id="question-help" class="field-help">Сформулюйте конкретне запитання за матеріалом конспекту</small>
+              </div>
+
+              <div class="field-group" id="sources">
+                <div class="field-heading">
+                  <label for="documents">Навчальні матеріали</label>
+                  <button class="text-button" id="clear-documents" type="button">Очистити</button>
+                </div>
+                <textarea id="documents" class="documents-input" maxlength="20000" aria-describedby="docs-help">[
+  {
+    "title": "Лекція 1",
+    "content": "Клітина — основна структурна одиниця живих організмів."
+  }
+]</textarea>
+                <small id="docs-help" class="field-help">JSON-масив із полями <code>title</code> і <code>content</code></small>
+              </div>
+
+              <div class="form-footer">
+                <div class="privacy-note">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+                  Лише твердження з джерелом
+                </div>
+                <button id="submit" class="submit-button" type="submit">
+                  <span>Отримати відповідь</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="sr-only">
+              <label for="user-id">Ідентифікатор користувача</label>
+              <input id="user-id" name="user_id" value="demo-user" maxlength="100">
+            </div>
+          </div>
+
+          <aside class="panel result-panel" aria-label="Результат">
+            <div class="result-header">
+              <h2>Результат</h2>
+              <div id="status" class="status-chip" role="status" aria-live="polite"><span></span>Готово</div>
+            </div>
+
+            <pre id="error-output" class="error-output" hidden></pre>
+
+            <div id="empty-state" class="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg viewBox="0 0 96 96">
+                  <circle cx="48" cy="48" r="38"/><path d="M31 48h34M48 31v34"/><circle cx="48" cy="48" r="12"/>
+                </svg>
+              </div>
+              <h3>Поставте запитання</h3>
+              <p>Додайте фрагмент конспекту й отримайте стислу відповідь із посиланням на джерело.</p>
+              <div class="example-prompts">
+                <button type="button" class="example-chip" data-example="Поясни основне положення з конспекту">Пояснити основне положення</button>
+                <button type="button" class="example-chip" data-example="Порівняй ключові поняття з тексту">Порівняти поняття</button>
+              </div>
+            </div>
+
+            <section id="answer" class="answer-content" aria-live="polite" hidden></section>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>

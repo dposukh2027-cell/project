@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+markers = [
+  "live: tests that call a real provider",
+]
+testpaths = ["tests"]
+pythonpath = ["."]
+
